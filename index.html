@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marks Tracker Pro — Analytics &amp; Trends by Abhishek Singh</title>
+  <meta name="description" content="Full-fledged Student Marks Tracker with interactive charts, trends, statistical analysis, what-if simulator, and live JS array methods lab. Made by Abhishek Singh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- ============ TOP HEADER ============ -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="M7 14l4-4 4 3 5-6"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Marks Tracker <span class="badge-pro">PRO</span></h1>
+          <p class="sub">Statistics &amp; Trends powered by <b>reduce</b>, <b>some</b>, <b>every</b>, <b>map</b> &amp; <b>filter</b>.</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="undoBtn" disabled title="Undo last change">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          <span class="hide-sm">Undo</span>
+        </button>
+
+        <div class="dropdown">
+          <button type="button" class="btn-ghost" id="dataMenuBtn" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span class="hide-sm">Data</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu" id="dataMenu" role="menu">
+            <div class="dropdown-label">Sample Datasets</div>
+            <button type="button" data-preset="default">Core 4 Students (Original)</button>
+            <button type="button" data-preset="class12">Full Class (12 Students)</button>
+            <button type="button" data-preset="high">High Achievers Batch</button>
+            <button type="button" data-preset="atRisk">Needs Support Batch</button>
+            <div class="dropdown-sep"></div>
+            <div class="dropdown-label">Import / Export</div>
+            <button type="button" id="importCsvBtn">Import CSV / JSON…</button>
+            <button type="button" id="exportCsvBtn">Export CSV</button>
+            <button type="button" id="exportJsonBtn">Export JSON Backup</button>
+            <button type="button" id="printReportBtn">Print / Save PDF Report</button>
+            <div class="dropdown-sep"></div>
+            <button type="button" id="clearAllBtn" class="danger-text">Clear All Students</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".csv,.json,text/csv,application/json" hidden>
+        </div>
+
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ NAVIGATION TABS ============ -->
+    <nav class="container tabs" aria-label="Workspace views">
+      <button type="button" class="tab active" data-tab="overview">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </button>
+      <button type="button" class="tab" data-tab="analytics">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Analytics &amp; Graphs
+      </button>
+      <button type="button" class="tab" data-tab="compare">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+        Compare &amp; What-If
+      </button>
+      <button type="button" class="tab" data-tab="lab">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        JS Methods Lab
+      </button>
+    </nav>
+  </header>
+
+  <main class="container app-main">
+
+    <!-- ============ PRINT HEADER (Only visible in print/PDF) ============ -->
+    <section class="print-header">
+      <h2>Marks Tracker Pro — Class Performance Report</h2>
+      <p id="printMeta"></p>
+    </section>
+
+    <!-- ============ KPI SUMMARY STRIP (Always visible on Overview & Analytics) ============ -->
+    <section class="kpi-section" aria-label="Class statistics">
+      <div class="section-row">
+        <h2 class="section-title">Class Statistics</h2>
+        <div class="pass-control" title="Adjust live passing threshold">
+          <label for="passThreshold">Pass mark:</label>
+          <input type="range" id="passSlider" min="0" max="90" value="40">
+          <input type="number" id="passThreshold" min="0" max="100" value="40">
+        </div>
+      </div>
+
+      <!-- Core 4 stats (exact original IDs kept) -->
+      <div class="stats stats-primary">
+        <div class="stat stat-blue">
+          <div class="stat-top">
+            <span class="stat-label">Students</span>
+            <span class="stat-chip" id="statPassedCount">0 pass</span>
+          </div>
+          <b id="statTotal">0</b>
+          <span class="stat-sub" id="statFailCount">0 need support</span>
+        </div>
+
+        <div class="stat stat-indigo">
+          <div class="stat-top">
+            <span class="stat-label">Average</span>
+            <span class="stat-chip" id="statAvgGrade">-</span>
+          </div>
+          <b id="statAvg">0</b>
+          <span class="stat-sub">Median: <strong id="statMedian">0</strong> &bull; Mode: <strong id="statMode">-</strong></span>
+        </div>
+
+        <div class="stat stat-emerald">
+          <div class="stat-top">
+            <span class="stat-label">Topper</span>
+            <span class="stat-chip" id="statTopScore">-</span>
+          </div>
+          <b id="statTop">-</b>
+          <span class="stat-sub" id="statLowest">Lowest: -</span>
+        </div>
+
+        <div class="stat stat-amber">
+          <div class="stat-top">
+            <span class="stat-label">Pass Rate</span>
+            <span class="stat-chip" id="statDistinction">0 dist.</span>
+          </div>
+          <b id="statPass">0%</b>
+          <div class="mini-progress" aria-hidden="true"><div id="statPassBar"></div></div>
+        </div>
+      </div>
+
+      <!-- Extended Stats Strip -->
+      <div class="stats-secondary">
+        <div class="mini-stat"><span>Range</span><b id="statRange">0</b></div>
+        <div class="mini-stat"><span>Std Dev (σ)</span><b id="statStdDev">0</b></div>
+        <div class="mini-stat"><span>Distinction (≥75)</span><b id="statHighCount">0</b></div>
+        <div class="mini-stat"><span>Most Improved</span><b id="statImproved">-</b></div>
+        <div class="mini-stat"><span>Class Trend</span><b id="statTrend">-</b></div>
+        <div class="mini-stat"><span>Total Marks</span><b id="statSum">0</b></div>
+      </div>
+
+      <!-- Original insight note powered by some / every / map -->
+      <div class="insight-banner" id="insightBanner">
+        <span class="insight-dot" id="insightDot" aria-hidden="true"></span>
+        <p class="sub" id="statNote"></p>
+      </div>
+    </section>
+
+    <!-- ============ TAB 1: OVERVIEW ============ -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="overview-grid">
+        <!-- Left column: Form + List -->
+        <div class="card card-main">
+          <div class="card-head">
+            <div>
+              <h2>Manage Students</h2>
+              <p class="muted">Add, edit, search, filter, sort, or click any student for detailed trends.</p>
+            </div>
+            <span class="pill" id="visibleCountPill">Showing 0 of 0</span>
+          </div>
+
+          <!-- Core Add/Edit Form (exact original IDs kept) -->
+          <form id="form" class="form" autocomplete="off">
+            <div class="form-row">
+              <div class="field field-grow">
+                <label for="name" class="sr-only">Student name</label>
+                <input type="text" id="name" placeholder="Student name">
+              </div>
+              <div class="field field-num">
+                <label for="marks" class="sr-only">Marks (0-100)</label>
+                <input type="number" id="marks" placeholder="Marks" min="0" max="100">
+              </div>
+              <button type="submit" id="saveBtn" class="btn-primary">Add</button>
+              <button type="button" id="cancelBtn" class="btn-secondary" hidden>Cancel</button>
+            </div>
+
+            <button type="button" class="details-toggle" id="moreDetailsToggle" aria-expanded="false">
+              + Optional details (Subject, Roll No, Notes)
+            </button>
+            <div class="extra-fields" id="extraFields" hidden>
+              <div class="field">
+                <label for="subjectInput">Subject / Batch</label>
+                <input type="text" id="subjectInput" list="subjectSuggestions" placeholder="e.g. CS, Math, DSA">
+                <datalist id="subjectSuggestions">
+                  <option value="CS"></option>
+                  <option value="Math"></option>
+                  <option value="DSA"></option>
+                  <option value="DBMS"></option>
+                  <option value="Web Dev"></option>
+                  <option value="Physics"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="rollInput">Roll No</label>
+                <input type="text" id="rollInput" placeholder="e.g. TYCS-01">
+              </div>
+              <div class="field field-span">
+                <label for="noteInput">Remark / Note</label>
+                <input type="text" id="noteInput" placeholder="Optional teacher note">
+              </div>
+            </div>
+          </form>
+          <p class="error" id="error" role="alert"></p>
+
+          <!-- Search, Sort & Filter Toolbar -->
+          <div class="tools">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="search" placeholder="Search name, subject, or roll no… (Ctrl+K)">
+              <button type="button" class="clear-search" id="clearSearchBtn" hidden aria-label="Clear search">&times;</button>
+            </div>
+            <div class="tool-buttons">
+              <button type="button" class="btn-secondary" id="sortName">Sort A-Z</button>
+              <button type="button" class="btn-secondary" id="sortMarks">Top marks first</button>
+              <button type="button" class="btn-secondary" id="sortMarksAsc">Lowest first</button>
+              <button type="button" class="btn-secondary" id="sortTrend">Trend ↓</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="chips" role="group" aria-label="Filter by status">
+              <button type="button" class="chip active" data-filter="all">All</button>
+              <button type="button" class="chip" data-filter="pass">Pass</button>
+              <button type="button" class="chip" data-filter="fail">Fail</button>
+              <button type="button" class="chip" data-filter="distinction">Distinction (≥75)</button>
+              <button type="button" class="chip" data-filter="belowAvg">Below Avg</button>
+            </div>
+            <select id="subjectFilter" class="select-sm" aria-label="Filter by subject">
+              <option value="all">All Subjects</option>
+            </select>
+          </div>
+
+          <!-- Student List (exact original ID="list" preserved) -->
+          <ul id="list" class="student-list"></ul>
+        </div>
+
+        <!-- Right column: Live Snapshot Charts -->
+        <div class="overview-side">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>Marks Overview</h3>
+                <p class="muted">Bars vs class average &amp; pass mark</p>
+              </div>
+              <button type="button" class="link-btn" data-jump-tab="analytics">All Graphs →</button>
+            </div>
+            <div class="chart-box" id="chartOverviewBar"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>Pass vs Fail</h3>
+                <p class="muted">Live split at current threshold</p>
+              </div>
+              <span class="pill" id="passThresholdPill">Pass ≥ 40</span>
+            </div>
+            <div class="chart-box chart-box-sm" id="chartOverviewDonut"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>Quick Insights</h3>
+                <p class="muted">Auto-analyzed from current marks</p>
+              </div>
+            </div>
+            <ul class="insights-list" id="quickInsightsList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width trend preview on Overview -->
+      <div class="card chart-card mt-lg">
+        <div class="card-head">
+          <div>
+            <h3>Class Score Trend (Across Assessments)</h3>
+            <p class="muted">Tracks class average, highest, and lowest across Test 1 → Final</p>
+          </div>
+          <div class="segmented" id="overviewTrendMode">
+            <button type="button" class="active" data-mode="summary">Class Band</button>
+            <button type="button" data-mode="students">Top Students</button>
+          </div>
+        </div>
+        <div class="chart-box chart-box-lg" id="chartOverviewTrend"></div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 2: ANALYTICS & GRAPHS ============ -->
+    <section class="tab-panel" id="tab-analytics">
+      <div class="charts-grid">
+        <div class="card chart-card span-2">
+          <div class="card-head">
+            <div>
+              <h3>Student Marks Comparison</h3>
+              <p class="muted">Hover any bar for exact marks, grade, percentile &amp; gap to average. Click a bar to open student profile.</p>
+            </div>
+            <div class="segmented" id="barSortMode">
+              <button type="button" class="active" data-sort="current">Current Order</button>
+              <button type="button" data-sort="desc">Rank High → Low</button>
+              <button type="button" data-sort="alpha">A → Z</button>
+            </div>
+          </div>
+          <div class="chart-box chart-box-lg" id="chartFullBar"></div>
+        </div>
+
+        <div class="card chart-card span-2">
+          <div class="card-head">
+            <div>
+              <h3>Multi-Assessment Trend Analysis</h3>
+              <p class="muted">Click any student pill below to highlight or toggle them in the trend graph.</p>
+            </div>
+            <div class="segmented" id="analyticsTrendMode">
+              <button type="button" class="active" data-mode="students">All Students</button>
+              <button type="button" data-mode="summary">Class Avg / Min / Max</button>
+            </div>
+          </div>
+          <div class="chart-legend-pills" id="trendStudentToggles"></div>
+          <div class="chart-box chart-box-lg" id="chartFullTrend"></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Grade Distribution</h3>
+              <p class="muted">Count of students in each grade band</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chartGrades"></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Pass / Fail Breakdown</h3>
+              <p class="muted">At passing mark <strong id="donutPassLabel">40</strong></p>
+            </div>
+          </div>
+          <div class="chart-box" id="chartFullDonut"></div>
+        </div>
+
+        <div class="card chart-card span-2">
+          <div class="card-head">
+            <div>
+              <h3>Deviation from Class Average</h3>
+              <p class="muted">How far each student sits above (+) or below (−) the mean score</p>
+            </div>
+            <span class="pill" id="deviationMeanPill">Mean: 0</span>
+          </div>
+          <div class="chart-box" id="chartDeviation"></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Score Spread (Box &amp; Strip Plot)</h3>
+              <p class="muted">Min, Q1, Median, Q3, Max and individual scores</p>
+            </div>
+          </div>
+          <div class="chart-box chart-box-sm" id="chartBoxPlot"></div>
+          <div class="quartile-grid" id="quartileGrid"></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Subject / Batch Averages</h3>
+              <p class="muted">Performance grouped by subject tag</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chartSubjects"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 3: COMPARE & WHAT-IF ============ -->
+    <section class="tab-panel" id="tab-compare">
+      <div class="charts-grid">
+        <!-- Side-by-side Student Comparison -->
+        <div class="card chart-card span-2">
+          <div class="card-head">
+            <div>
+              <h3>Compare Students Side-by-Side</h3>
+              <p class="muted">Select 2 to 5 students to compare current marks, trends, and consistency.</p>
+            </div>
+            <div class="compare-actions">
+              <button type="button" class="btn-secondary" id="compareTopBtn">Top 3</button>
+              <button type="button" class="btn-secondary" id="compareClearBtn">Reset</button>
+            </div>
+          </div>
+          <div class="compare-selector" id="compareSelector"></div>
+          <div class="compare-layout">
+            <div class="chart-box chart-box-lg" id="chartCompare"></div>
+            <div class="table-wrap" id="compareTableWrap"></div>
+          </div>
+        </div>
+
+        <!-- What-If Simulator -->
+        <div class="card span-2">
+          <div class="card-head">
+            <div>
+              <h3>What-If Grace Marks &amp; Pass Threshold Simulator</h3>
+              <p class="muted">Simulate policy changes without modifying your real student records.</p>
+            </div>
+            <button type="button" class="btn-secondary" id="simResetBtn">Reset Simulation</button>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <div class="sim-slider">
+                <div class="sim-slider-head">
+                  <label for="simPass">Simulated Pass Mark</label>
+                  <strong id="simPassVal">40</strong>
+                </div>
+                <input type="range" id="simPass" min="0" max="90" value="40">
+              </div>
+              <div class="sim-slider">
+                <div class="sim-slider-head">
+                  <label for="simGrace">Add Grace Marks (capped at 100)</label>
+                  <strong id="simGraceVal">+0</strong>
+                </div>
+                <input type="range" id="simGrace" min="0" max="20" value="0">
+              </div>
+              <div class="sim-slider">
+                <div class="sim-slider-head">
+                  <label for="simCurve">Scale Factor (%)</label>
+                  <strong id="simCurveVal">100%</strong>
+                </div>
+                <input type="range" id="simCurve" min="80" max="125" value="100">
+              </div>
+              <button type="button" class="btn-primary" id="applyGraceBtn">Apply Grace Marks to Real Data</button>
+            </div>
+
+            <div class="sim-results">
+              <div class="sim-compare-cards" id="simCards"></div>
+              <div class="chart-box chart-box-sm" id="chartSimCompare"></div>
+              <p class="muted" id="simFlippedNote"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 4: JS ARRAY METHODS LAB ============ -->
+    <section class="tab-panel" id="tab-lab">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Live JavaScript Array Methods Lab</h2>
+            <p class="muted">Every card below executes in real time on your current <code>students</code> array — keeping the learning core of the original app front and center.</p>
+          </div>
+          <span class="pill" id="labCountPill">0 items</span>
+        </div>
+        <div class="lab-grid" id="labGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ STUDENT PROFILE MODAL ============ -->
+  <div class="modal-backdrop" id="studentModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalStudentName">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <div class="avatar-lg" id="modalAvatar">A</div>
+          <div>
+            <h2 id="modalStudentName">Student Name</h2>
+            <p class="muted" id="modalStudentMeta">Roll No • Subject</p>
+          </div>
+        </div>
+        <button type="button" class="btn-icon" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-kpis" id="modalKpis"></div>
+
+      <div class="modal-section">
+        <div class="section-row">
+          <h3>Performance Trend</h3>
+          <span class="pill" id="modalTrendPill">Steady</span>
+        </div>
+        <div class="chart-box chart-box-sm" id="chartModalTrend"></div>
+      </div>
+
+      <div class="modal-section">
+        <h3>Edit Assessment Scores (Test 1 → Final)</h3>
+        <p class="muted">Updating the Final score also updates the student's main marks automatically.</p>
+        <div class="history-editor" id="modalHistoryEditor"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="modalEditBtn">Edit Full Record</button>
+          <button type="button" class="btn-primary" id="modalSaveHistoryBtn">Save Scores</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOOLTIP ============ -->
+  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <p class="made-by">
+        Made with <span class="heart" aria-label="love">♥</span> by <strong>Abhishek Singh</strong>
+      </p>
+      <p class="footer-meta">
+        TY B.Sc Computer Science &bull; Marks Tracker Pro &bull; Zero-dependency Vanilla HTML, CSS &amp; JS
+      </p>
+    </div>
+  </footer>
+
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
